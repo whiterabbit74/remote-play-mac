@@ -134,6 +134,16 @@ if(CHIAKI_LIB_OPENSSL_EXTERNAL_PROJECT)
 	include(OpenSSLExternalProject)
 endif()
 
+if(APPLE AND NOT CHIAKI_LIB_ENABLE_MBEDTLS AND NOT CHIAKI_LIB_OPENSSL_EXTERNAL_PROJECT)
+	# Homebrew may link headers of another OpenSSL major version into its shared include dir.
+	# Put the ones find_package picked first for every target, including the bundled curl.
+	# It has to be a separate path: the original one would be demoted to -isystem.
+	find_package(OpenSSL REQUIRED)
+	file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/openssl-include")
+	file(CREATE_LINK "${OPENSSL_INCLUDE_DIR}/openssl" "${CMAKE_BINARY_DIR}/openssl-include/openssl" SYMBOLIC)
+	include_directories(BEFORE "${CMAKE_BINARY_DIR}/openssl-include")
+endif()
+
 add_subdirectory(third-party)
 
 add_definitions(-DCHIAKI_VERSION_MAJOR=${CHIAKI_VERSION_MAJOR} -DCHIAKI_VERSION_MINOR=${CHIAKI_VERSION_MINOR} -DCHIAKI_VERSION_PATCH=${CHIAKI_VERSION_PATCH} -DCHIAKI_VERSION=\"${CHIAKI_VERSION}\")
