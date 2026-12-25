@@ -22,6 +22,10 @@ The interface is available in English, Russian and Simplified Chinese. It follow
 
 ![Settings window](docs-fork/settings.png)
 
+## Download
+
+Get the disk image from [Releases](https://github.com/whiterabbit74/remote-play-mac/releases/latest), open it and drag Remote Play to Applications. It needs a Mac with Apple silicon and macOS 27 or later.
+
 ## Build on macOS (Apple silicon, Homebrew)
 
 ```bash
@@ -39,7 +43,7 @@ Run it with the Homebrew Vulkan loader (`brew install vulkan-loader molten-vk`),
 QT_VULKAN_LIB=/opt/homebrew/lib/libvulkan.dylib build/gui/chiaki.app/Contents/MacOS/chiaki
 ```
 
-There are no prebuilt downloads. The app uses the Homebrew libraries on your Mac and is not a standalone bundle. For the list of dependencies see the [chiaki-ng documentation](https://chiaki-ng.github.io/chiaki-ng/).
+An app built this way uses the Homebrew libraries on your Mac and is not a standalone bundle. For the list of dependencies see the [chiaki-ng documentation](https://chiaki-ng.github.io/chiaki-ng/).
 
 ## License
 
