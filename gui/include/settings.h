@@ -273,6 +273,10 @@ class Settings : public QObject
 		bool GetShowStreamStats() const            { return settings.value("settings/show_stream_stats", false).toBool(); }
 		void SetShowStreamStats(bool enabled)      { settings.setValue("settings/show_stream_stats", enabled); }
 
+		/** UI language: "" for the system one, "en", "ru" or "zh_CN". Shared by all profiles. */
+		QString GetLanguage() const			{ return default_settings.value("settings/language").toString(); }
+		void SetLanguage(const QString &lang)	{ default_settings.setValue("settings/language", lang); }
+
 		bool GetStreamerMode() const		{ return settings.value("settings/streamer_mode", false).toBool(); }
 		void SetStreamerMode(bool enabled)	{ settings.setValue("settings/streamer_mode", enabled); }
 
@@ -731,6 +735,7 @@ class Settings : public QObject
 		void SetControllerMapping(const QString &vidpid, const QString &mapping);
 		void RemoveControllerMapping(const QString &vidpid);
 
+		static const char *ControllerButtonKey(int);
 		static QString GetChiakiControllerButtonName(int);
 		void SetControllerButtonMapping(int, Qt::Key);
 		QMap<int, Qt::Key> GetControllerMapping();

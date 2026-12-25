@@ -1165,7 +1165,24 @@ void QmlBackend::createSession(const StreamSessionConnectInfo &connect_info)
             return;
 
         if (chiaki_quit_reason_is_error(reason)) {
-            QString m = tr("Chiaki Session has quit") + ":\n" + chiaki_quit_reason_string(reason);
+            // The texts of chiaki_quit_reason_string(), listed so lupdate finds them.
+            [[maybe_unused]] static const char *const reasons[] = {
+                QT_TR_NOOP("Stopped"),
+                QT_TR_NOOP("Unknown Session Request Error"),
+                QT_TR_NOOP("Connection Refused in Session Request"),
+                QT_TR_NOOP("Remote Play on Console is already in use"),
+                QT_TR_NOOP("Remote Play on Console has crashed"),
+                QT_TR_NOOP("RP-Version mismatch"),
+                QT_TR_NOOP("Unknown Ctrl Error"),
+                QT_TR_NOOP("Connection Refused in Ctrl"),
+                QT_TR_NOOP("Ctrl failed to connect"),
+                QT_TR_NOOP("Unknown Error in Stream Connection"),
+                QT_TR_NOOP("Remote has disconnected from Stream Connection"),
+                QT_TR_NOOP("Remote has disconnected from Stream Connection the because Server shut down"),
+                QT_TR_NOOP("The Console Registration using PSN has failed"),
+                QT_TR_NOOP("Unknown"),
+            };
+            QString m = tr("Chiaki Session has quit") + ":\n" + tr(chiaki_quit_reason_string(reason));
             if (!reason_str.isEmpty())
                 m += "\n" + tr("Reason") + ": \"" + reason_str + "\"";
             emit sessionError(tr("Session has quit"), m);

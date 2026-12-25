@@ -179,7 +179,7 @@ Pane {
                         border.width: 1
                     }
                     contentItem: Label {
-                        text: qsTr("Обновить PSN")
+                        text: qsTr("Refresh PSN")
                         font.pixelSize: 11
                         color: "#dbeafe"
                         horizontalAlignment: Text.AlignHCenter
@@ -201,7 +201,7 @@ Pane {
                         border.width: 1
                     }
                     contentItem: Label {
-                        text: qsTr("+ Хост")
+                        text: qsTr("+ Host")
                         font.pixelSize: 11
                         color: "#dbeafe"
                         horizontalAlignment: Text.AlignHCenter
@@ -224,7 +224,7 @@ Pane {
                         border.width: 1
                     }
                     contentItem: Label {
-                        text: qsTr("Настройки")
+                        text: qsTr("Settings")
                         font.pixelSize: 11
                         color: "#dbeafe"
                         horizontalAlignment: Text.AlignHCenter
@@ -598,10 +598,10 @@ Pane {
                                                     if (modelData.duid && !modelData.discovered)
                                                         return "PSN";
                                                     if (delegate.isReady)
-                                                        return qsTr("В сети");
+                                                        return qsTr("Online");
                                                     if (delegate.isStandby)
-                                                        return qsTr("Покой");
-                                                    return modelData.state ? modelData.state : qsTr("Офлайн");
+                                                        return qsTr("Standby");
+                                                    return qsTr("Offline");
                                                 }
                                                 font.pixelSize: 11
                                                 font.weight: Font.Medium
@@ -623,16 +623,16 @@ Pane {
                                         if (modelData.app)
                                             parts.push(modelData.app);
                                         if (modelData.address)
-                                            parts.push(Chiaki.settings.streamerMode ? "hidden" : modelData.address);
+                                            parts.push(Chiaki.settings.streamerMode ? qsTr("hidden") : modelData.address);
                                         if (modelData.duid) {
                                             parts.push(modelData.discovered ? qsTr("Auto Registration") : qsTr("Remote via PSN"));
                                         } else if (modelData.discovered) {
                                             parts.push("LAN");
                                         } else if (modelData.manual) {
-                                            parts.push("Manual");
+                                            parts.push(qsTr("Manual"));
                                         }
                                         if (!modelData.registered)
-                                            parts.push(qsTr("не зарегистрирована"));
+                                            parts.push(qsTr("not registered"));
                                         return parts.join("  ·  ");
                                     }
                                 }
@@ -656,7 +656,7 @@ Pane {
                                         border.width: 1
                                     }
                                     contentItem: Label {
-                                        text: modelData.manual ? qsTr("Удалить") : qsTr("Скрыть")
+                                        text: modelData.manual ? qsTr("Delete") : qsTr("Hide")
                                         font.pixelSize: 12
                                         color: "#fca5a5"
                                         horizontalAlignment: Text.AlignHCenter
@@ -678,7 +678,7 @@ Pane {
                                         border.width: 1
                                     }
                                     contentItem: Label {
-                                        text: qsTr("Разбудить")
+                                        text: qsTr("Wake")
                                         font.pixelSize: 12
                                         color: "#e2e8f0"
                                         horizontalAlignment: Text.AlignHCenter
@@ -726,7 +726,7 @@ Pane {
                                         border.width: 1
                                     }
                                     contentItem: Label {
-                                        text: delegate.isStandby ? qsTr("Разбудить и играть") : qsTr("▶ Играть")
+                                        text: delegate.isStandby ? qsTr("Wake and Play") : qsTr("▶ Play")
                                         font.pixelSize: 12
                                         font.bold: true
                                         color: "#ffffff"
@@ -767,7 +767,7 @@ Pane {
                         RowLayout {
                             Layout.fillWidth: true
                             Label {
-                                text: qsTr("Быстрые параметры стрима (PS5)")
+                                text: qsTr("Quick stream settings (PS5)")
                                 font.pixelSize: 11
                                 font.weight: Font.Medium
                                 color: "#93c5fd"
@@ -775,7 +775,7 @@ Pane {
                             }
                             Item { Layout.fillWidth: true }
                             Label {
-                                text: qsTr("Клик — переключить")
+                                text: qsTr("Click to change")
                                 font.pixelSize: 11
                                 color: "#64748b"
                             }
@@ -803,7 +803,7 @@ Pane {
                                     border.width: 1
                                 }
                                 contentItem: Label {
-                                    text: Chiaki.settings.vSyncEnabled ? "VSync: Вкл" : "VSync: Выкл"
+                                    text: Chiaki.settings.vSyncEnabled ? qsTr("VSync: On") : qsTr("VSync: Off")
                                     font.pixelSize: 12
                                     font.weight: Font.Medium
                                     color: Chiaki.settings.vSyncEnabled ? "#7dd3fc" : "#94a3b8"
@@ -849,7 +849,7 @@ Pane {
                                     border.width: 1
                                 }
                                 contentItem: Label {
-                                    text: Chiaki.settings.fpsLocalPS5 + " FPS"
+                                    text: qsTr("%1 FPS").arg(Chiaki.settings.fpsLocalPS5)
                                     font.pixelSize: 12
                                     font.weight: Font.Medium
                                     color: Chiaki.settings.fpsLocalPS5 === 60 ? "#bae6fd" : "#94a3b8"
@@ -895,7 +895,7 @@ Pane {
                                     border.width: 1
                                 }
                                 contentItem: Label {
-                                    text: Chiaki.settings.showStreamStats ? "HUD: Вкл" : "HUD: Выкл"
+                                    text: Chiaki.settings.showStreamStats ? qsTr("HUD: On") : qsTr("HUD: Off")
                                     font.pixelSize: 12
                                     font.weight: Font.Medium
                                     color: Chiaki.settings.showStreamStats ? "#7dd3fc" : "#94a3b8"
@@ -955,7 +955,7 @@ Pane {
                         }
 
                         Label {
-                            text: Chiaki.discoveryEnabled ? qsTr("Автопоиск LAN активен") : qsTr("Автопоиск LAN выкл")
+                            text: Chiaki.discoveryEnabled ? qsTr("LAN discovery on") : qsTr("LAN discovery off")
                             font.pixelSize: 12
                             color: Chiaki.discoveryEnabled ? "#bfdbfe" : "#64748b"
                         }
@@ -976,8 +976,8 @@ Pane {
                     Label {
                         text: {
                             if (Chiaki.controllers.length === 0)
-                                return qsTr("Контроллер не подключён");
-                            return consolePane.hasPlayStationController ? "DualSense" : qsTr("Геймпад (%1)").arg(Chiaki.controllers.length);
+                                return qsTr("No controller connected");
+                            return consolePane.hasPlayStationController ? "DualSense" : qsTr("Gamepad (%1)").arg(Chiaki.controllers.length);
                         }
                         font.pixelSize: 12
                         color: Chiaki.controllers.length > 0 ? "#cbd5e1" : "#64748b"

@@ -23,15 +23,15 @@ DialogView {
         else if(profileName.visible)
             profileName.text.trim();
         else
-            !(profileComboBox.model[profileComboBox.currentIndex] == "default" && Chiaki.settings.currentProfile == "") && profileComboBox.model[profileComboBox.currentIndex] != Chiaki.settings.currentProfile
+            !(profileComboBox.profiles[profileComboBox.currentIndex] == "default" && Chiaki.settings.currentProfile == "") && profileComboBox.profiles[profileComboBox.currentIndex] != Chiaki.settings.currentProfile
     }
     onAccepted: {
         if(deleteBox.visible && deleteBox.checked)
-            Chiaki.settings.deleteProfile(profileComboBox.model[profileComboBox.currentIndex])
+            Chiaki.settings.deleteProfile(profileComboBox.profiles[profileComboBox.currentIndex])
         else if(profileName.visible)
             Chiaki.settings.currentProfile = profileName.text.trim()
         else
-            Chiaki.settings.currentProfile = profileComboBox.model[profileComboBox.currentIndex] == "default" ? "" : profileComboBox.model[profileComboBox.currentIndex]
+            Chiaki.settings.currentProfile = profileComboBox.profiles[profileComboBox.currentIndex] == "default" ? "" : profileComboBox.profiles[profileComboBox.currentIndex]
         stack.pop()
         
     }
@@ -56,31 +56,32 @@ DialogView {
                 id: profileComboBox
                 Layout.preferredWidth: 400
                 firstInFocusChain: true
-                model: Chiaki.settings.profiles
-                currentIndex: Math.max(0, model.indexOf(Chiaki.settings.currentProfile))
-                lastInFocusChain: model[currentIndex] == "default" || model[currentIndex] == Chiaki.settings.currentProfile
+                readonly property var profiles: Chiaki.settings.profiles
+                model: profiles.map(name => name === "default" ? qsTr("default") : name === "create new profile" ? qsTr("create new profile") : name)
+                currentIndex: Math.max(0, profiles.indexOf(Chiaki.settings.currentProfile))
+                lastInFocusChain: profiles[currentIndex] == "default" || profiles[currentIndex] == Chiaki.settings.currentProfile
             }
 
             Label {
                 text: qsTr("New Profile Name")
-                visible: profileComboBox.currentIndex == profileComboBox.model.indexOf("create new profile")
+                visible: profileComboBox.currentIndex == profileComboBox.profiles.indexOf("create new profile")
             }
 
             C.TextField {
                 id: profileName
-                visible: profileComboBox.currentIndex == profileComboBox.model.indexOf("create new profile")
+                visible: profileComboBox.currentIndex == profileComboBox.profiles.indexOf("create new profile")
                 Layout.preferredWidth: 400
                 lastInFocusChain: true
             }
 
             Label {
                 text: qsTr("Delete selected profile")
-                visible: profileComboBox.model[profileComboBox.currentIndex] != "default" && profileComboBox.model[profileComboBox.currentIndex] != "create new profile" && profileComboBox.model[profileComboBox.currentIndex] != Chiaki.settings.currentProfile
+                visible: profileComboBox.profiles[profileComboBox.currentIndex] != "default" && profileComboBox.profiles[profileComboBox.currentIndex] != "create new profile" && profileComboBox.profiles[profileComboBox.currentIndex] != Chiaki.settings.currentProfile
             }
 
             C.CheckBox {
                 id: deleteBox
-                visible: profileComboBox.model[profileComboBox.currentIndex] != "default" && profileComboBox.model[profileComboBox.currentIndex] != "create new profile" && profileComboBox.model[profileComboBox.currentIndex] != Chiaki.settings.currentProfile
+                visible: profileComboBox.profiles[profileComboBox.currentIndex] != "default" && profileComboBox.profiles[profileComboBox.currentIndex] != "create new profile" && profileComboBox.profiles[profileComboBox.currentIndex] != Chiaki.settings.currentProfile
                 lastInFocusChain: true
             }
         }

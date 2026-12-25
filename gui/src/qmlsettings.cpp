@@ -10,6 +10,8 @@
 #include <QFileDialog>
 #include <QApplication>
 #include <QCoreApplication>
+#include <QLocale>
+#include <QTranslator>
 #include <QProcess>
 
 extern "C" {
@@ -109,6 +111,37 @@ void QmlSettings::setShowStreamStats(bool enabled)
 {
     settings->SetShowStreamStats(enabled);
     emit showStreamStatsChanged();
+}
+
+QString QmlSettings::language() const
+{
+    return settings->GetLanguage();
+}
+
+void QmlSettings::setLanguage(const QString &language)
+{
+    if (language == settings->GetLanguage())
+        return;
+    settings->SetLanguage(language);
+    applyLanguage(language);
+    emit languageChanged();
+}
+
+void QmlSettings::applyLanguage(const QString &language)
+{
+    static QTranslator translator;
+    QCoreApplication::removeTranslator(&translator);
+    const QStringList wanted = language.isEmpty() ? QLocale::system().uiLanguages() : QStringList(language);
+    for (const QString &lang : wanted) {
+        const QString code = lang.left(2);
+        if (code == QLatin1String("en"))
+            return;
+        const QString file = code == QLatin1String("zh") ? QStringLiteral("zh_CN") : code;
+        if (translator.load(QStringLiteral(":/i18n/chiaki_") + file)) {
+            QCoreApplication::installTranslator(&translator);
+            return;
+        }
+    }
 }
 
 bool QmlSettings::streamerMode() const

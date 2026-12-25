@@ -18,7 +18,7 @@ Modified in December 2026, based on chiaki-ng commit [`43728af`](https://github.
 - new app icon, and the app is shown as "Remote Play";
 - the build works when Homebrew has several OpenSSL versions installed.
 
-Some labels on the main screen are in Russian only.
+The interface is available in English, Russian and Simplified Chinese. It follows the system language; to change it, open Settings → General → Language. Translations are in `gui/i18n`.
 
 ![Settings window](docs-fork/settings.png)
 

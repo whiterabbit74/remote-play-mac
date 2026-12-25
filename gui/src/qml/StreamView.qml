@@ -317,7 +317,7 @@ Item {
 
                 Label {
                     Layout.alignment: Qt.AlignRight
-                    text: "Mbps"
+                    text: qsTr("Mbps")
                     font.pixelSize: 18
                     visible: Chiaki.session ? true : false
 
@@ -758,7 +758,7 @@ Item {
                     bottomMargin: 5
 
                 }
-                text: "Mbps"
+                text: qsTr("Mbps")
                 font.pixelSize: 18
                 visible: Chiaki.session
 
@@ -786,8 +786,8 @@ Item {
                     if (!Chiaki.session)
                         return "";
                     if (Chiaki.session.connected)
-                        return qsTr("Connected to <b>%1</b>").arg(Chiaki.settings.streamerMode ? "hidden" : Chiaki.session.host);
-                    return qsTr("Connecting to <b>%1</b>").arg(Chiaki.settings.streamerMode ? "hidden" : Chiaki.session.host);
+                        return qsTr("Connected to <b>%1</b>").arg(Chiaki.settings.streamerMode ? qsTr("hidden") : Chiaki.session.host);
+                    return qsTr("Connecting to <b>%1</b>").arg(Chiaki.settings.streamerMode ? qsTr("hidden") : Chiaki.session.host);
                 }
 
                 RowLayout {

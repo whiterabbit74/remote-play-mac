@@ -190,6 +190,10 @@ Item {
         stack.push(settingsDialogComponent);
     }
 
+    function reopenSettingsDialog() {
+        stack.replace(settingsDialogComponent, {}, StackView.Immediate);
+    }
+
     function showDisplaySettingsDialog() {
         stack.push(displaySettingsDialogComponent);
     }
