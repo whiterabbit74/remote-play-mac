@@ -80,24 +80,26 @@ Window {
 
         Rectangle {
             anchors.fill: parent
-            color: "#2b2b2b"
+            color: "#e608142b"
+            border.color: "#3300a7ff"
+            border.width: 1
         }
 
         RowLayout {
             anchors {
                 left: parent.left
                 bottom: parent.bottom
-                leftMargin: 30
-                bottomMargin: 40
+                leftMargin: 20
+                bottomMargin: 24
             }
             spacing: 0
 
             ToolButton {
                 id: closeButton
-                Layout.rightMargin: 20
+                Layout.rightMargin: 16
                 text: "×"
-                padding: 10
-                font.pixelSize: 50
+                padding: 8
+                font.pixelSize: 28
                 down: activeFocus
                 activeFocusOnTab: true
                 onClicked: {

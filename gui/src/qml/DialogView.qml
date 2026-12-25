@@ -49,27 +49,44 @@ Item {
         }
     }
 
-    ToolBar {
+    Rectangle {
         id: toolBar
         anchors {
             top: parent.top
             left: parent.left
             right: parent.right
         }
-        height: 80
+        height: 44
+        color: "#c8071329"
+
+        MouseArea {
+            anchors.fill: parent
+            onPressed: Chiaki.window.startSystemMove()
+        }
+
+        Rectangle {
+            anchors {
+                left: parent.left
+                right: parent.right
+                bottom: parent.bottom
+            }
+            height: 1
+            color: "#1affffff"
+        }
 
         RowLayout {
             anchors {
                 fill: parent
-                leftMargin: 10
+                leftMargin: Qt.platform.os === "osx" ? 80 : 10
                 rightMargin: 10
             }
 
             Button {
-                Layout.fillHeight: true
-                Layout.preferredWidth: 100
+                Layout.preferredHeight: 32
+                Layout.preferredWidth: 44
                 flat: true
                 text: "❮"
+                font.pixelSize: 16
                 focusPolicy: Qt.NoFocus
                 Material.roundedScale: Material.SmallScale
                 onClicked: {
@@ -82,16 +99,17 @@ Item {
 
             Button {
                 id: okButton
-                Layout.fillHeight: true
+                Layout.preferredHeight: 34
                 flat: true
-                padding: 30
-                font.pixelSize: 25
+                leftPadding: 14
+                rightPadding: 14
+                font.pixelSize: 14
                 focusPolicy: Qt.NoFocus
                 Material.roundedScale: Material.SmallScale
                 onClicked: dialog.accepted()
-                icon.source: "qrc:/icons/options.svg";
-                icon.width: 50
-                icon.height: 50
+                icon.source: "qrc:/icons/options.svg"
+                icon.width: 22
+                icon.height: 22
             }
         }
 
@@ -101,21 +119,25 @@ Item {
             horizontalAlignment: Qt.AlignHCenter
             verticalAlignment: Qt.AlignVCenter
             font.bold: true
-            font.pixelSize: 26
+            font.pixelSize: 16
+            color: "#f1f5f9"
         }
 
         Label {
             id: headerLabel
             anchors {
-                top: parent.top
                 left: titleLabel.right
+                leftMargin: 12
                 right: parent.right
+                rightMargin: 60
                 verticalCenter: parent.verticalCenter
             }
-            horizontalAlignment: Qt.AlignHCenter
+            horizontalAlignment: Qt.AlignLeft
             verticalAlignment: Qt.AlignVCenter
-            font.bold: true
-            font.pixelSize: 14
+            elide: Text.ElideRight
+            font.pixelSize: 11
+            color: "#93c5fd"
+            opacity: 0.75
         }
     }
 

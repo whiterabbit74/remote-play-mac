@@ -46,23 +46,25 @@ Dialog {
     }
 
     ColumnLayout {
-        spacing: 20
+        spacing: 16
 
         Label {
             id: label
+            font.pixelSize: 14
             Keys.onEscapePressed: dialog.reject()
             Keys.onReturnPressed: dialog.accept()
         }
 
         RowLayout {
             Layout.alignment: Qt.AlignCenter
-            spacing: 20
+            spacing: 12
 
             Button {
                 text: qsTr("Yes")
                 Material.background: Material.accent
                 flat: true
-                leftPadding: 50
+                leftPadding: 36
+                rightPadding: 14
                 onClicked: dialog.accept()
                 Material.roundedScale: Material.SmallScale
 
@@ -70,10 +72,10 @@ Dialog {
                     anchors {
                         left: parent.left
                         verticalCenter: parent.verticalCenter
-                        leftMargin: 12
+                        leftMargin: 10
                     }
-                    width: 28
-                    height: 28
+                    width: 18
+                    height: 18
                     sourceSize: Qt.size(width, height)
                     source: root.controllerButton("cross")
                 }
@@ -83,7 +85,8 @@ Dialog {
                 Material.background: Material.accent
                 text: qsTr("No")
                 flat: true
-                leftPadding: 50
+                leftPadding: 36
+                rightPadding: 14
                 onClicked: dialog.reject()
                 Material.roundedScale: Material.SmallScale
 
@@ -91,10 +94,10 @@ Dialog {
                     anchors {
                         left: parent.left
                         verticalCenter: parent.verticalCenter
-                        leftMargin: 12
+                        leftMargin: 10
                     }
-                    width: 28
-                    height: 28
+                    width: 18
+                    height: 18
                     sourceSize: Qt.size(width, height)
                     source: root.controllerButton("moon")
                 }

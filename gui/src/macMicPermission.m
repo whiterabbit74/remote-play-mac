@@ -1,5 +1,21 @@
 #import <AVFoundation/AVFoundation.h>
+#import <AppKit/AppKit.h>
 #import "macMicPermission.h"
+
+#ifdef __cplusplus
+extern "C"
+#endif
+void chiaki_mac_configure_unified_titlebar(void *nsViewPtr) {
+    if (!nsViewPtr)
+        return;
+    NSView *view = (__bridge NSView *)nsViewPtr;
+    NSWindow *window = [view window];
+    if (!window)
+        return;
+    window.styleMask |= NSWindowStyleMaskFullSizeContentView;
+    window.titlebarAppearsTransparent = YES;
+    window.titleVisibility = NSWindowTitleHidden;
+}
 
 void macMicPermission(MacMicPermissionCb cb, void *user) {
 

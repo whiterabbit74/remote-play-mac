@@ -249,9 +249,41 @@ Item {
             stack.replace(stack.get(0), autoConnectViewComponent, {}, StackView.Immediate);
     }
 
-    Pane {
+    Rectangle {
         anchors.fill: parent
         visible: !Chiaki.window.hasVideo && !Chiaki.window.keepVideo
+        gradient: Gradient {
+            orientation: Gradient.Vertical
+            GradientStop { position: 0.0; color: "#050b18" }
+            GradientStop { position: 0.52; color: "#0a1936" }
+            GradientStop { position: 1.0; color: "#060d1d" }
+        }
+
+        // Subtle PlayStation Blue ambient glow (top-right)
+        Rectangle {
+            width: Math.max(parent.width * 0.7, 420)
+            height: width
+            radius: width / 2
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.rightMargin: -width * 0.35
+            anchors.topMargin: -width * 0.45
+            color: "#00a7ff"
+            opacity: 0.09
+        }
+
+        // Subtle deep blue ambient glow (bottom-left)
+        Rectangle {
+            width: Math.max(parent.width * 0.6, 360)
+            height: width
+            radius: width / 2
+            anchors.left: parent.left
+            anchors.bottom: parent.bottom
+            anchors.leftMargin: -width * 0.3
+            anchors.bottomMargin: -width * 0.45
+            color: "#0058c4"
+            opacity: 0.12
+        }
     }
 
     StackView {
@@ -259,7 +291,7 @@ Item {
         anchors.fill: parent
         hoverEnabled: false
         initialItem: mainViewComponent
-        font.pixelSize: 20
+        font.pixelSize: 14
 
         replaceEnter: Transition {
             PropertyAnimation {

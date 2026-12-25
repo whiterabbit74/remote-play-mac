@@ -2881,11 +2881,15 @@ void QmlMainWindow::setSettings(Settings *new_settings)
     QString profile = settings->GetCurrentProfile();
     qCCritical(chiakiGui) << "Current Profile: " << profile;
     if(profile.isEmpty())
-        QGuiApplication::setApplicationDisplayName("chiaki-ng");
+        QGuiApplication::setApplicationDisplayName("Remote Play");
     else
-        QGuiApplication::setApplicationDisplayName(QString("chiaki-ng:%1").arg(profile));
+        QGuiApplication::setApplicationDisplayName(QString("Remote Play:%1").arg(profile));
     this->setTitle(QGuiApplication::applicationDisplayName());
 }
+
+#ifdef Q_OS_MACOS
+extern "C" void chiaki_mac_configure_unified_titlebar(void *nsViewPtr);
+#endif
 
 void QmlMainWindow::show()
 {
@@ -2911,6 +2915,22 @@ void QmlMainWindow::show()
                                   Q_ARG(QVariant, QVariant::fromValue(reason)));
     }
     auto screen_size = QGuiApplication::primaryScreen()->availableSize();
+#ifdef Q_OS_MACOS
+    setMinimumSize(QSize(680, 420));
+    if (!settings->GetGeometry().isEmpty()) {
+        setGeometry(settings->GetGeometry());
+        showNormal();
+    } else {
+        const QSize compact_size(qMin(860, screen_size.width()), qMin(520, screen_size.height()));
+        resize(compact_size);
+        const QRect avail = QGuiApplication::primaryScreen()->availableGeometry();
+        setPosition(avail.x() + (avail.width() - compact_size.width()) / 2,
+                    avail.y() + (avail.height() - compact_size.height()) / 2);
+        showNormal();
+    }
+    setWindowAdjustable(true);
+    chiaki_mac_configure_unified_titlebar(reinterpret_cast<void *>(winId()));
+#else
     resize(screen_size);
 
     if (qEnvironmentVariable("XDG_CURRENT_DESKTOP") == "gamescope")
@@ -2926,6 +2946,7 @@ void QmlMainWindow::show()
             showMaximized();
         setWindowAdjustable(true);
     }
+#endif
 }
 
 namespace {
