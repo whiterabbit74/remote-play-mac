@@ -1,6 +1,10 @@
 # Remote Play (chiaki-ng fork for macOS)
 
-A personal, unofficial fork of [chiaki-ng](https://github.com/chiaki-ng/chiaki-ng), the open source PlayStation 4 / PlayStation 5 Remote Play client, with a reworked interface for the Mac. The streaming code is unchanged. All credit for it goes to the chiaki and chiaki-ng authors.
+Play your PlayStation 5 or PlayStation 4 on a Mac, over your home network or the internet, in an app that looks at home on macOS.
+
+![Main window: a PS5 found on the local network, with quick stream settings below](docs-fork/main.png)
+
+This is a personal, unofficial fork of [chiaki-ng](https://github.com/chiaki-ng/chiaki-ng), the open source Remote Play client. chiaki-ng is built to be driven from a couch or a Steam Deck, with large controls and a full-screen window. This fork keeps its streaming code unchanged and reworks the interface for a desktop. All credit for the streaming goes to the chiaki and chiaki-ng authors.
 
 Not affiliated with or endorsed by Sony Interactive Entertainment or the chiaki-ng project. Please don't report problems with this fork to chiaki-ng.
 
@@ -16,18 +20,26 @@ Modified in December 2026, based on chiaki-ng commit [`43728af`](https://github.
 
 Some labels on the main screen are in Russian only.
 
+![Settings window](docs-fork/settings.png)
+
 ## Build on macOS (Apple silicon, Homebrew)
 
 ```bash
-git clone --recurse-submodules <this repository>
-cd <the cloned folder>
+git clone --recurse-submodules https://github.com/whiterabbit74/remote-play-mac.git
+cd remote-play-mac
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCHIAKI_ENABLE_CLI=OFF -DCHIAKI_ENABLE_TESTS=OFF \
   -DOPENSSL_ROOT_DIR=/opt/homebrew/opt/openssl@3 \
   "-DCMAKE_PREFIX_PATH=/opt/homebrew/opt/openssl@3;/opt/homebrew/opt/qt@6;/opt/homebrew"
 cmake --build build
 ```
 
-The result is `build/gui/chiaki.app`. It uses the Homebrew libraries on your Mac and is not a standalone bundle. For the list of dependencies see the [chiaki-ng documentation](https://chiaki-ng.github.io/chiaki-ng/).
+Run it with the Homebrew Vulkan loader (`brew install vulkan-loader molten-vk`), otherwise it falls back to OpenGL:
+
+```bash
+QT_VULKAN_LIB=/opt/homebrew/lib/libvulkan.dylib build/gui/chiaki.app/Contents/MacOS/chiaki
+```
+
+There are no prebuilt downloads. The app uses the Homebrew libraries on your Mac and is not a standalone bundle. For the list of dependencies see the [chiaki-ng documentation](https://chiaki-ng.github.io/chiaki-ng/).
 
 ## License
 
