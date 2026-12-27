@@ -2906,18 +2906,22 @@ Steam must be restarted!</source>
     </message>
 </context>
 <context>
-    <name>StreamMenuWindow</name>
+    <name>StreamBar</name>
     <message>
-        <source>% Volume</source>
-        <translation>% 音量</translation>
+        <source>Picture</source>
+        <translation>画面</translation>
     </message>
     <message>
-        <source>Mic</source>
-        <translation>麦克风</translation>
+        <source>Normal</source>
+        <translation>正常</translation>
     </message>
     <message>
         <source>Zoom</source>
         <translation>缩放</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>拉伸</translation>
     </message>
     <message>
         <source>No Black Bars</source>
@@ -2928,8 +2932,8 @@ Steam must be restarted!</source>
         <translation> x</translation>
     </message>
     <message>
-        <source>Stretch</source>
-        <translation>拉伸</translation>
+        <source>Quality</source>
+        <translation>画质</translation>
     </message>
     <message>
         <source>Default</source>
@@ -2952,28 +2956,8 @@ Steam must be restarted!</source>
         <translation>自定义</translation>
     </message>
     <message>
-        <source>Display</source>
-        <translation>显示</translation>
-    </message>
-    <message>
-        <source>Placebo</source>
-        <translation>Placebo</translation>
-    </message>
-    <message>
         <source>Mbps</source>
         <translation>Mbps</translation>
-    </message>
-    <message>
-        <source>Connected to &lt;b&gt;%1&lt;/b&gt;</source>
-        <translation>已连接到 &lt;b&gt;%1&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>hidden</source>
-        <translation>已隐藏</translation>
-    </message>
-    <message>
-        <source>Connecting to &lt;b&gt;%1&lt;/b&gt;</source>
-        <translation>正在连接到 &lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
         <source>packet loss</source>
@@ -2982,6 +2966,58 @@ Steam must be restarted!</source>
     <message>
         <source>dropped frames</source>
         <translation>丢弃帧</translation>
+    </message>
+    <message>
+        <source>Placebo</source>
+        <translation>Placebo</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>断开连接</translation>
+    </message>
+    <message>
+        <source>%1 fps</source>
+        <translation>%1 帧/秒</translation>
+    </message>
+    <message>
+        <source>Connecting…</source>
+        <translation>正在连接…</translation>
+    </message>
+    <message>
+        <source>Smooth motion</source>
+        <translation>流畅度</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Mute</source>
+        <translation>静音</translation>
+    </message>
+    <message>
+        <source>Unmute</source>
+        <translation>取消静音</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>音量</translation>
+    </message>
+    <message>
+        <source>Mic</source>
+        <translation>麦克风</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>选项</translation>
+    </message>
+    <message>
+        <source>Full screen</source>
+        <translation>全屏</translation>
     </message>
 </context>
 <context>
@@ -3066,70 +3102,6 @@ To re-enable change Audio/Video to Audio and Video Enabled in the General tab of
     <message>
         <source>lost frames</source>
         <translation>丢失帧</translation>
-    </message>
-    <message>
-        <source>% Volume</source>
-        <translation>% 音量</translation>
-    </message>
-    <message>
-        <source>Mic</source>
-        <translation>麦克风</translation>
-    </message>
-    <message>
-        <source>Zoom</source>
-        <translation>缩放</translation>
-    </message>
-    <message>
-        <source>No Black Bars</source>
-        <translation>无黑边</translation>
-    </message>
-    <message>
-        <source> x</source>
-        <translation> x</translation>
-    </message>
-    <message>
-        <source>Stretch</source>
-        <translation>拉伸</translation>
-    </message>
-    <message>
-        <source>Default</source>
-        <translation>默认</translation>
-    </message>
-    <message>
-        <source>High Quality</source>
-        <translation>高质量</translation>
-    </message>
-    <message>
-        <source>HQ + Spatial</source>
-        <translation>高质量 + 空间</translation>
-    </message>
-    <message>
-        <source>HQ + Adv Spatial</source>
-        <translation>高质量 + 高级空间</translation>
-    </message>
-    <message>
-        <source>Custom</source>
-        <translation>自定义</translation>
-    </message>
-    <message>
-        <source>Display</source>
-        <translation>显示</translation>
-    </message>
-    <message>
-        <source>Placebo</source>
-        <translation>Placebo</translation>
-    </message>
-    <message>
-        <source>Connected to &lt;b&gt;%1&lt;/b&gt;</source>
-        <translation>已连接到 &lt;b&gt;%1&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>hidden</source>
-        <translation>已隐藏</translation>
-    </message>
-    <message>
-        <source>Connecting to &lt;b&gt;%1&lt;/b&gt;</source>
-        <translation>正在连接到 &lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Disconnect Session</source>

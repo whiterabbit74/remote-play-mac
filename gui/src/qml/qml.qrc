@@ -5,6 +5,9 @@
     <file>MainView.qml</file>
     <file>StreamView.qml</file>
     <file>StreamMenuWindow.qml</file>
+    <file>StreamBar.qml</file>
+    <file>controls/BarButton.qml</file>
+    <file>controls/Segments.qml</file>
     <file>ConfirmDialog.qml</file>
     <file>RemindDialog.qml</file>
     <file>DialogView.qml</file>

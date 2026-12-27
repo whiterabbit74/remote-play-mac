@@ -312,6 +312,11 @@ QmlBackend::QmlBackend(Settings *settings, QmlMainWindow *window)
 
     setConnectState(PsnConnectState::NotStarted);
     connect(settings_qml, &QmlSettings::audioVolumeChanged, this, &QmlBackend::updateAudioVolume);
+#ifdef Q_OS_MACOS
+    frame_smoother = std::make_unique<MacFrameSmoother>();
+    smooth_motion = settings->GetSmoothMotion();
+    connect(settings_qml, &QmlSettings::smoothMotionChanged, this, [this]() { smooth_motion = settings_qml->smoothMotion(); });
+#endif
     connect(settings_qml, &QmlSettings::placeboChanged, window, &QmlMainWindow::updatePlacebo);
         connect(settings_qml,
             &QmlSettings::vSyncEnabledChanged,
@@ -1130,6 +1135,26 @@ void QmlBackend::createSession(const StreamSessionConnectInfo &connect_info)
         ChiakiFfmpegFrame frame = chiaki_ffmpeg_decoder_pull_frame(decoder, &frames_lost);
         if (!frame.frame)
             return;
+        qint64 smooth_deadline_us = 0;
+#ifdef Q_OS_MACOS
+        if (smooth_motion && session->GetVideoFps() == 60) {
+            // Frames wait here while the one before them is interpolated, so their arrival times are uneven.
+            // Keep the 60 fps rhythm and only drift towards the arrival times.
+            qint64 deadline_us = static_cast<qint64>(chiaki_time_now_monotonic_us()) + MacFrameSmoother::DELAY_MS * 1000;
+            const qint64 off_rhythm_us = deadline_us - (smooth_last_deadline_us + 16667);
+            if (std::abs(off_rhythm_us) < 16667)
+                deadline_us -= off_rhythm_us * 9 / 10;
+            smooth_last_deadline_us = deadline_us;
+            if (AVFrame *between = frame_smoother->process(frame.frame)) {
+                av_frame_free(&frame.frame);
+                frame.frame = between;
+            }
+            if (frame_smoother->active())
+                smooth_deadline_us = deadline_us;
+        } else {
+            frame_smoother->reset();
+        }
+#endif
         logDecoderDeliveryStats(static_cast<qint64>(chiaki_time_now_monotonic_us()), frames_lost, frame.recovered);
         logDecoderFramePtsStats(static_cast<qint64>(chiaki_time_now_monotonic_us()), frame.pts, frame.duration);
         if (frame.recovered)
@@ -1154,6 +1179,16 @@ void QmlBackend::createSession(const StreamSessionConnectInfo &connect_info)
 
         const qint64 delivery_us = static_cast<qint64>(chiaki_time_now_monotonic_us());
         QmlMainWindow *target_window = window;
+        if (smooth_deadline_us) {
+            const int wait_ms = static_cast<int>(std::max<qint64>(0, (smooth_deadline_us - delivery_us + 500) / 1000));
+            QTimer::singleShot(wait_ms, Qt::PreciseTimer, target_window, [this, target_window, source = session, frame, frames_lost]() mutable {
+                if (session == source)
+                    target_window->presentFrame(frame, frames_lost);
+                else
+                    av_frame_free(&frame.frame); // the session ended while the frame was waiting
+            });
+            return;
+        }
         QMetaObject::invokeMethod(target_window, [target_window, frame, frames_lost, delivery_us]() mutable {
             target_window->presentFrame(frame, frames_lost, delivery_us);
         });

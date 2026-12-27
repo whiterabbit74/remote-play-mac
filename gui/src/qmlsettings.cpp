@@ -102,6 +102,17 @@ void QmlSettings::setHideCursor(bool enabled)
     emit hideCursorChanged();
 }
 
+bool QmlSettings::smoothMotion() const
+{
+    return settings->GetSmoothMotion();
+}
+
+void QmlSettings::setSmoothMotion(bool enabled)
+{
+    settings->SetSmoothMotion(enabled);
+    emit smoothMotionChanged();
+}
+
 bool QmlSettings::showStreamStats() const
 {
     return settings->GetShowStreamStats();
@@ -1930,6 +1941,7 @@ void QmlSettings::refreshAllKeys()
     emit buttonsByPositionChanged();
     emit allowJoystickBackgroundEventsChanged();
     emit startMicUnmutedChanged();
+    emit smoothMotionChanged();
     emit showStreamStatsChanged();
     emit streamerModeChanged();
 #ifdef CHIAKI_GUI_ENABLE_STEAMDECK_NATIVE

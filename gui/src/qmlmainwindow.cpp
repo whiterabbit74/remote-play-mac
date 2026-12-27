@@ -5418,6 +5418,14 @@ void QmlMainWindow::normalTime()
     });
 }
 
+void QmlMainWindow::toggleFullscreen()
+{
+    if (windowState() != Qt::WindowFullScreen)
+        fullscreenTime();
+    else
+        normalTime();
+}
+
 void QmlMainWindow::fullscreenTime()
 {
     if(windowState() == Qt::WindowFullScreen)
@@ -7679,10 +7687,7 @@ bool QmlMainWindow::handleShortcut(QKeyEvent *event)
     if (event->modifiers() == Qt::NoModifier) {
         switch (event->key()) {
         case Qt::Key_F11:
-            if (windowState() != Qt::WindowFullScreen)
-                fullscreenTime();
-            else
-                normalTime();
+            toggleFullscreen();
             return true;
         default:
             break;
@@ -7751,10 +7756,7 @@ bool QmlMainWindow::event(QEvent *event)
         if(!settings->GetFullscreenDoubleClickEnabled())
             break;
         if (session && !grab_input) {
-            if (windowState() != Qt::WindowFullScreen)
-                fullscreenTime();
-            else
-                normalTime();
+            toggleFullscreen();
         }
         break;
     case QEvent::KeyPress:

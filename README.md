@@ -4,7 +4,7 @@ Play your PlayStation 5 or PlayStation 4 on a Mac, over your home network or the
 
 ![Main window: a PS5 found on the local network, with quick stream settings below](docs-fork/main.png)
 
-This is a personal, unofficial fork of [chiaki-ng](https://github.com/chiaki-ng/chiaki-ng), the open source Remote Play client. chiaki-ng is built to be driven from a couch or a Steam Deck, with large controls and a full-screen window. This fork keeps its streaming code unchanged and reworks the interface for a desktop. All credit for the streaming goes to the chiaki and chiaki-ng authors.
+This is a personal, unofficial fork of [chiaki-ng](https://github.com/chiaki-ng/chiaki-ng), the open source Remote Play client. chiaki-ng is built to be driven from a couch or a Steam Deck, with large controls and a full-screen window. This fork keeps its streaming code unchanged, reworks the interface for a desktop and adds smooth motion. All credit for the streaming goes to the chiaki and chiaki-ng authors.
 
 Not affiliated with or endorsed by Sony Interactive Entertainment or the chiaki-ng project. Please don't report problems with this fork to chiaki-ng.
 
@@ -14,13 +14,26 @@ Modified in December 2026, based on chiaki-ng commit [`43728af`](https://github.
 
 - redesigned main screen and a compact window with a unified title bar on macOS;
 - quick switches for PS5 resolution and codec on the main screen;
-- smaller, desktop-sized dialogs, toolbar and stream menu, and a new dark blue theme;
+- smaller, desktop-sized dialogs and toolbar, and a new dark blue theme;
+- **smooth motion**: games that run at 30 fps are shown at 60 fps, with the missing frames drawn on the Mac (see below);
+- a new stream bar with smooth motion, volume, microphone, picture options and full screen;
 - new app icon, and the app is shown as "Remote Play";
 - the build works when Homebrew has several OpenSSL versions installed.
 
 The interface is available in English, Russian and Simplified Chinese. It follows the system language; to change it, open Settings → General → Language. Translations are in `gui/i18n`.
 
 ![Settings window](docs-fork/settings.png)
+
+### Smooth motion
+
+![Stream bar with smooth motion turned on](docs-fork/stream-bar.jpg)
+
+The PS5 always streams at the frame rate you choose, usually 60 fps. When a game runs at 30 fps, every frame arrives twice. Smooth motion replaces the repeat with a frame drawn halfway between two real ones, using the low-latency frame interpolation built into macOS.
+
+- Turn it on in the stream bar: Smooth motion → 60. It is off by default.
+- It adds roughly 25–40 ms of delay, so leave it off for shooters and fighting games.
+- It works with SDR streams at 60 fps, up to 1080p. HDR streams are shown as they are.
+- A game that already runs at 60 fps gains nothing from it.
 
 ## Download
 

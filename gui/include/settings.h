@@ -270,6 +270,8 @@ class Settings : public QObject
 		RumbleHapticsIntensity GetRumbleHapticsIntensity() const;
 		void SetRumbleHapticsIntensity(RumbleHapticsIntensity intensity);
 
+		bool GetSmoothMotion() const               { return settings.value("settings/smooth_motion", false).toBool(); }
+		void SetSmoothMotion(bool enabled)         { settings.setValue("settings/smooth_motion", enabled); }
 		bool GetShowStreamStats() const            { return settings.value("settings/show_stream_stats", false).toBool(); }
 		void SetShowStreamStats(bool enabled)      { settings.setValue("settings/show_stream_stats", enabled); }
 

@@ -1,6 +1,12 @@
 <RCC>
   <qresource prefix="/icons">
     <file>settings-20px.svg</file>
+    <file>bar-volume.svg</file>
+    <file>bar-volume-off.svg</file>
+    <file>bar-mic.svg</file>
+    <file>bar-mic-off.svg</file>
+    <file>bar-sliders.svg</file>
+    <file>bar-fullscreen.svg</file>
     <file>add-24px.svg</file>
     <file>discover-24px.svg</file>
     <file>discover-off-24px.svg</file>

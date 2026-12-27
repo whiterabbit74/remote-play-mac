@@ -30,6 +30,7 @@ class QmlSettings : public QObject
     Q_PROPERTY(int noiseSuppressLevel READ noiseSuppressLevel WRITE setNoiseSuppressLevel NOTIFY noiseSuppressLevelChanged)
     Q_PROPERTY(int echoSuppressLevel READ echoSuppressLevel WRITE setEchoSuppressLevel NOTIFY echoSuppressLevelChanged)
 #endif
+    Q_PROPERTY(bool smoothMotion READ smoothMotion WRITE setSmoothMotion NOTIFY smoothMotionChanged)
     Q_PROPERTY(bool showStreamStats READ showStreamStats WRITE setShowStreamStats NOTIFY showStreamStatsChanged)
     Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged)
     Q_PROPERTY(bool streamerMode READ streamerMode WRITE setStreamerMode NOTIFY streamerModeChanged)
@@ -177,6 +178,9 @@ public:
 
     int audioVideoDisabled() const;
     void setAudioVideoDisabled(int disabled);
+
+    bool smoothMotion() const;
+    void setSmoothMotion(bool enabled);
 
     bool showStreamStats() const;
     void setShowStreamStats(bool enabled);
@@ -646,6 +650,7 @@ signals:
     void hideCursorChanged();
     void hapticOverrideChanged();
     void audioVideoDisabledChanged();
+    void smoothMotionChanged();
     void showStreamStatsChanged();
     void languageChanged();
     void streamerModeChanged();

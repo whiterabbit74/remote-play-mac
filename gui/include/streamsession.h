@@ -153,6 +153,10 @@ class StreamSession : public QObject
 
 	Q_OBJECT
 	Q_PROPERTY(QString host READ GetHost CONSTANT)
+	Q_PROPERTY(int videoHeight READ GetVideoHeight CONSTANT)
+	Q_PROPERTY(int videoFps READ GetVideoFps CONSTANT)
+	Q_PROPERTY(bool videoHdr READ GetVideoHdr CONSTANT)
+	Q_PROPERTY(bool ps5 READ GetPS5 CONSTANT)
 	Q_PROPERTY(bool connected READ GetConnected NOTIFY ConnectedChanged)
 	Q_PROPERTY(double measuredBitrate READ GetMeasuredBitrate NOTIFY MeasuredBitrateChanged)
 	Q_PROPERTY(double averagePacketLoss READ GetAveragePacketLoss NOTIFY AveragePacketLossChanged)
@@ -347,6 +351,10 @@ class StreamSession : public QObject
 		void SetLoginPIN(const QString &pin);
 		void GoHome();
 		QString GetHost() { return host; }
+		int GetVideoHeight() { return session.connect_info.video_profile.height; }
+		int GetVideoFps() { return session.connect_info.video_profile.max_fps; }
+		bool GetVideoHdr() { return chiaki_codec_is_hdr(session.connect_info.video_profile.codec); }
+		bool GetPS5() { return session.connect_info.ps5; }
 		bool GetConnected() { return connected; }
 		double GetMeasuredBitrate()	{ return measured_bitrate; }
 		double GetAveragePacketLoss()	{ return average_packet_loss; }

@@ -6,6 +6,13 @@
 #include "qmlcontroller.h"
 #include "qmlsettings.h"
 
+#ifdef Q_OS_MACOS
+#include "macframesmoother.h"
+#endif
+
+#include <atomic>
+#include <memory>
+
 #include <QObject>
 #include <QMutex>
 #include <QThread>
@@ -288,6 +295,11 @@ private:
     QmlMainWindow *window = {};
     StreamSession *session = {};
     QThread *frame_thread = {};
+#ifdef Q_OS_MACOS
+    std::atomic<bool> smooth_motion = false;
+    std::unique_ptr<MacFrameSmoother> frame_smoother; // used on frame_thread only
+    qint64 smooth_last_deadline_us = 0;             // same
+#endif
     QTimer *psn_reconnect_timer = {};
     QTimer *psn_auto_connect_timer = {};
     QTimer *wakeup_start_timer = {};

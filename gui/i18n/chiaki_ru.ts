@@ -2906,18 +2906,22 @@ Steam must be restarted!</source>
     </message>
 </context>
 <context>
-    <name>StreamMenuWindow</name>
+    <name>StreamBar</name>
     <message>
-        <source>% Volume</source>
-        <translation>% громкости</translation>
+        <source>Picture</source>
+        <translation>Кадр</translation>
     </message>
     <message>
-        <source>Mic</source>
-        <translation>Микрофон</translation>
+        <source>Normal</source>
+        <translation>Обычный</translation>
     </message>
     <message>
         <source>Zoom</source>
-        <translation>Масштаб</translation>
+        <translation>Увеличить</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>Растянуть</translation>
     </message>
     <message>
         <source>No Black Bars</source>
@@ -2928,16 +2932,16 @@ Steam must be restarted!</source>
         <translation> x</translation>
     </message>
     <message>
-        <source>Stretch</source>
-        <translation>Растянуть</translation>
+        <source>Quality</source>
+        <translation>Качество</translation>
     </message>
     <message>
         <source>Default</source>
-        <translation>По умолчанию</translation>
+        <translation>Обычное</translation>
     </message>
     <message>
         <source>High Quality</source>
-        <translation>Высокое качество</translation>
+        <translation>Высокое</translation>
     </message>
     <message>
         <source>HQ + Spatial</source>
@@ -2952,28 +2956,8 @@ Steam must be restarted!</source>
         <translation>Своё</translation>
     </message>
     <message>
-        <source>Display</source>
-        <translation>Экран</translation>
-    </message>
-    <message>
-        <source>Placebo</source>
-        <translation>Placebo</translation>
-    </message>
-    <message>
         <source>Mbps</source>
         <translation>Мбит/с</translation>
-    </message>
-    <message>
-        <source>Connected to &lt;b&gt;%1&lt;/b&gt;</source>
-        <translation>Подключено к &lt;b&gt;%1&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>hidden</source>
-        <translation>скрыто</translation>
-    </message>
-    <message>
-        <source>Connecting to &lt;b&gt;%1&lt;/b&gt;</source>
-        <translation>Подключение к &lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
         <source>packet loss</source>
@@ -2982,6 +2966,58 @@ Steam must be restarted!</source>
     <message>
         <source>dropped frames</source>
         <translation>пропущено кадров</translation>
+    </message>
+    <message>
+        <source>Placebo</source>
+        <translation>Placebo</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Экран</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Отключиться</translation>
+    </message>
+    <message>
+        <source>%1 fps</source>
+        <translation>%1 кадр/с</translation>
+    </message>
+    <message>
+        <source>Connecting…</source>
+        <translation>Подключение…</translation>
+    </message>
+    <message>
+        <source>Smooth motion</source>
+        <translation>Плавность</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Выкл.</translation>
+    </message>
+    <message>
+        <source>Mute</source>
+        <translation>Выключить звук</translation>
+    </message>
+    <message>
+        <source>Unmute</source>
+        <translation>Включить звук</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Громкость</translation>
+    </message>
+    <message>
+        <source>Mic</source>
+        <translation>Микрофон</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>Параметры</translation>
+    </message>
+    <message>
+        <source>Full screen</source>
+        <translation>Во весь экран</translation>
     </message>
 </context>
 <context>
@@ -3066,70 +3102,6 @@ To re-enable change Audio/Video to Audio and Video Enabled in the General tab of
     <message>
         <source>lost frames</source>
         <translation>потеряно кадров</translation>
-    </message>
-    <message>
-        <source>% Volume</source>
-        <translation>% громкости</translation>
-    </message>
-    <message>
-        <source>Mic</source>
-        <translation>Микрофон</translation>
-    </message>
-    <message>
-        <source>Zoom</source>
-        <translation>Масштаб</translation>
-    </message>
-    <message>
-        <source>No Black Bars</source>
-        <translation>Без чёрных полос</translation>
-    </message>
-    <message>
-        <source> x</source>
-        <translation> x</translation>
-    </message>
-    <message>
-        <source>Stretch</source>
-        <translation>Растянуть</translation>
-    </message>
-    <message>
-        <source>Default</source>
-        <translation>По умолчанию</translation>
-    </message>
-    <message>
-        <source>High Quality</source>
-        <translation>Высокое качество</translation>
-    </message>
-    <message>
-        <source>HQ + Spatial</source>
-        <translation>HQ + простр.</translation>
-    </message>
-    <message>
-        <source>HQ + Adv Spatial</source>
-        <translation>HQ + улучш. простр.</translation>
-    </message>
-    <message>
-        <source>Custom</source>
-        <translation>Своё</translation>
-    </message>
-    <message>
-        <source>Display</source>
-        <translation>Экран</translation>
-    </message>
-    <message>
-        <source>Placebo</source>
-        <translation>Placebo</translation>
-    </message>
-    <message>
-        <source>Connected to &lt;b&gt;%1&lt;/b&gt;</source>
-        <translation>Подключено к &lt;b&gt;%1&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>hidden</source>
-        <translation>скрыто</translation>
-    </message>
-    <message>
-        <source>Connecting to &lt;b&gt;%1&lt;/b&gt;</source>
-        <translation>Подключение к &lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Disconnect Session</source>
