@@ -13,6 +13,10 @@
 int real_main(int argc, char *argv[]);
 int main(int argc, char *argv[]) { return real_main(argc, argv); }
 
+#ifdef CHIAKI_HAVE_SPARKLE
+#include <macupdater.h>
+#endif
+
 #include <streamsession.h>
 #include <settings.h>
 #include <host.h>
@@ -350,6 +354,9 @@ int RunMain(QGuiApplication &app, Settings *settings, bool exit_app_on_stream_ex
 {
 	QmlMainWindow main_window(settings, exit_app_on_stream_exit);
 	main_window.show();
+#ifdef CHIAKI_HAVE_SPARKLE
+	MacUpdaterStart();
+#endif
 	return app.exec();
 }
 

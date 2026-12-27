@@ -37,7 +37,7 @@ The PS5 always streams at the frame rate you choose, usually 60 fps. When a game
 
 ## Download
 
-Get the disk image from [Releases](https://github.com/whiterabbit74/remote-play-mac/releases/latest), open it and drag Remote Play to Applications. It needs a Mac with Apple silicon and macOS 27 or later.
+Get the disk image from [Releases](https://github.com/whiterabbit74/remote-play-mac/releases/latest), open it and drag Remote Play to Applications. It needs a Mac with Apple silicon and macOS 27 or later. Since 1.10.2 the app checks for a new version once a day and offers to install it; you can also check from the Remote Play menu. Earlier versions have to be replaced by hand once.
 
 ## Build on macOS (Apple silicon, Homebrew)
 
@@ -55,6 +55,8 @@ Run it with the Homebrew Vulkan loader (`brew install vulkan-loader molten-vk`),
 ```bash
 QT_VULKAN_LIB=/opt/homebrew/lib/libvulkan.dylib build/gui/chiaki.app/Contents/MacOS/chiaki
 ```
+
+Such a build has no updater. The published one is built with `-DSPARKLE_FRAMEWORK=/path/to/Sparkle.framework` and packaged with `scripts/macos-package.sh`.
 
 An app built this way uses the Homebrew libraries on your Mac and is not a standalone bundle. For the list of dependencies see the [chiaki-ng documentation](https://chiaki-ng.github.io/chiaki-ng/).
 

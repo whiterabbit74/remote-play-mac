@@ -2,6 +2,13 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru_RU" sourcelanguage="en">
 <context>
+    <name>MacUpdater</name>
+    <message>
+        <source>Check for Updates...</source>
+        <translation>Проверить обновления…</translation>
+    </message>
+</context>
+<context>
     <name>AutoConnectView</name>
     <message>
         <source>Cancelling connection...</source>
